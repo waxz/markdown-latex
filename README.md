@@ -1,10 +1,9 @@
 ---
 lang: "en"
-CJKmainfont: "IPAMincho" # Correct property for Japanese CJK fonts
+CJKmainfont: "IPAMincho"
 bibliography: references.bib
 csl: /csl/ieee.csl
-
-# Add this directly to your root level YAML parameters
+ 
 titlepage-rule-height: 0
 titlepage: false
 disable-header-and-footer: true
@@ -17,21 +16,20 @@ header-includes:
   - \usepackage{parskip}
   - \setlength{\parskip}{0.25em} # Slightly more compact paragraph gap
   
-  # Fine-tuning header spaces even further
-  - \titleformat{\section}{\Huge\bfseries}{\thesection}{1em}{}
+  
+  - \titleformat{\section}{\Huge\bfseries}{\thesection}{1em}{} # Fine-tuning header spaces even further
   - \titlespacing*{\section}{0pt}{1.2ex plus .1ex minus .1ex}{0.3ex plus .1ex}
   - \titleformat{\subsection}{\Large\bfseries}{\thesubsection}{1em}{}
   - \titlespacing*{\subsection}{0pt}{1.0ex plus .1ex minus .1ex}{0.2ex plus .1ex}
   - \titleformat{\subsubsection}{\large\bfseries}{\thesubsubsection}{1em}{}
   - \titlespacing*{\subsubsection}{0pt}{0.8ex plus .1ex minus .1ex}{0.2ex plus .1ex}
   
-  # Shrink vertical whitespace around code listings environments
-  - \usepackage{etoolbox}
+  
+  - \usepackage{etoolbox} # Shrink vertical whitespace around code listings environments
   - \AtBeginEnvironment{snugshade}{\vspace{-1.5ex}} 
   - \AfterEndEnvironment{snugshade}{\vspace{-1.5ex}}
-
+  - \usepackage{markdown}
 ...
-
 
 \begin{center}
   \vspace{-1.5em}
@@ -39,13 +37,18 @@ header-includes:
   {\large Z}
   \vspace{-1.0em}
 \end{center}
+
+
  
 
 
 # Pandoc LaTeX PDF Generation Engine
 A streamlined, Docker-isolated build system designed to instantly compile Markdown documents into beautiful PDFs using Pandoc, the Eisvogel template, and local Citation Style Language (CSL) engines[@pandoc2026manual].
 
-LaTeX（ラテフ、ラテックなど。詳細は後述）とは、レスリー・ランポートによって開発されたテキストベースの組版処理システムである。電子組版ソフトウェアTeXにマクロパッケージを組み込むことによって構築されており、単体のTeXに比べて、より手軽に組版を行うことができるようになっている。LaTeXと表記できない場合は「LaTeX」と表記する
+![screenshot](./screenshot.png)
+
+
+\markdownInput{introduction.md}
 
 
 ## Installation & Setup
