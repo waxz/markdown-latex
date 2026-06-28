@@ -1,0 +1,13 @@
+services:
+  pandoc:
+    build: .
+    volumes:
+      - "${PANDOC_WD:-.}:/data"
+      - "${HOME}/.config/pandoc/csl:/csl:ro"
+      # - "${HOME}/.config/pandoc/fonts:/usr/local/share/fonts:ro"
+      # - "${HOME}/.config/pandoc/fonts:/root/.local/share/fonts:ro"
+      - "${HOME}/.config/pandoc/fonts:/fontworkspace:ro"
+    # Read the updated host user and group permissions safely
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    working_dir: /data
+    entrypoint: ["pandoc"]
